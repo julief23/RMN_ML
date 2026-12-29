@@ -129,3 +129,32 @@ grid image per NMR mode.
 
 - Scripts 3 and 5 must be rerun after any change to the plotting style.
 - Do not edit `results/` or `logs/` by hand; rerun the relevant script instead.
+- In script 2, concentrations are matched to log files by sample ID (the
+  number in the `.dx` filename) parsed from the Excel reference names, not by
+  row order. Unmatched IDs are reported as warnings (see `MATCHING_FIX_REPORT.md`).
+- `config/config.yaml` supports `excluded_samples` (entries `Compound:sample_id`)
+  to exclude documented defective calibration points. Currently
+  `["Glucose:10"]` is excluded; see `GLUCOSE_10DX_INVESTIGATION.md`.
+- Verified sample-ID concentration corrections/additions live in
+  `config/verified_sample_concentrations.csv` and are applied by script 2
+  (`verified_concentrations_file` in the config). See
+  `SAMPLE_ID_MISMATCH_RESOLUTION.md` for the evidence and remaining gaps.
+- `glucose_10dx_comparison.py` regenerates the with/without comparison under
+  `results/glucose_10dx_comparison/` from the saved point tables.
+- `validation/OG_reproduction_and_corrections.md` documents the faithful
+  reproduction of Manon's original calibration logic against the OG archive,
+  the workbook-version/snapshot differences and the justified corrections.
+- `validation/PROVENANCE_TRACE.md` (plus `PROVENANCE_ALL_POINTS.md` and
+  `validation/comparison/provenance_trace_all_points.csv`) traces the exact
+  workbook cell, sample ID, log file and snapshot behind every concentration
+  and integral value in the 28 archived calibration curves.
+  `validation/reproduce_og_calibration.py` reruns the OG comparison against the
+  copied inputs under `validation/inputs/`.
+- Script 2 locates the concentration columns from the workbook header
+  (`Sample Preparation Concentration` / `Finally concentration`) instead of a
+  fixed index, so both the April 2026 workbook (column 17 for Standard) and the
+  May 2026 workbook (column 18) are handled.
+- `FINAL_VALIDATION_REPORT.md` is the final validation summary (overall trends,
+  28-curve comparison with Manon's archived results, remaining limitations).
+- `run_pipeline.py` runs the complete calibration workflow (scripts 1–5) from
+  the raw `.dx` spectra using the same Python interpreter (`python run_pipeline.py`).
