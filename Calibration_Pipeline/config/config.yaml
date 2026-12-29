@@ -18,3 +18,8 @@ zero_x_max: -0.5
 
 plot_margin: 0.10
 concentration_kind: "sample_preparation"
+# Excluded calibration points (compound:sample_number), documented in GLUCOSE_10DX_INVESTIGATION.md.
+# Glucose Pure Shift 10.dx is the defective 103.1 mM point (see report).
+excluded_samples: ["Glucose:10"]
+# Verified sample-ID concentration corrections/additions (see SAMPLE_ID_MISMATCH_RESOLUTION.md).
+verified_concentrations_file: "config/verified_sample_concentrations.csv"
