@@ -27,10 +27,11 @@ the previous step and writes new files under `results/` and `logs/`.
   `data/metadata/peak_regions_{standard,pure_shift}.csv`, and
   `data/2_Analytical Chemistry Data.xlsx`.
 
-## Run all five scripts in order
+## Run all scripts in order
 
 ```bash
 python 1_plot_spectra.py
+python 1b_process_metadata.py
 python 2_extract_concentrations.py
 python 3_plot_compound_calibration.py
 python 4_merge_calibration_parameters.py
@@ -38,7 +39,7 @@ python 5_plot_grid_calibration.py
 ```
 
 Script 1 is the slow step (~8 minutes for all 14 compounds). Everything else
-takes seconds.
+takes seconds. `run_pipeline.py` runs all six scripts with the same interpreter.
 
 ## Script 1 — `1_plot_spectra.py`
 
@@ -59,6 +60,25 @@ write a log with the integral.
   `Integral : ...` value)
 - `results/plots_new/<Compound>-Reference/.plots_done` (marker file)
 
+## Script 1b — `1b_process_metadata.py`
+
+**Purpose:** process all concentration metadata directly from the May workbook.
+The module validates sample IDs, detects missing or inconsistent assignments,
+recovers the verified Leucine and Phenylalanine concentrations from the
+workbook, and applies the documented Methionine Pure shift reassignment rule.
+All corrections are logged. `2_extract_concentrations.py` imports these
+functions directly; no correction CSV or intermediate metadata file is used.
+
+**Input:**
+- `data/2_Analytical Chemistry Data.xlsx` (sheets `Reference Library Data
+  Analysis` and `Sample Preparation`)
+- `data/<Compound>-Reference/*.dx` (sample IDs present on disk)
+- `config/config.yaml` (`excel_file`, `concentration_kind`)
+
+**Output:**
+- `logs/1b_process_metadata.log` (validation report and every applied
+  correction with its source)
+
 ## Script 2 — `2_extract_concentrations.py`
 
 **Purpose:** pair each log's integral with the matching concentration from the
@@ -66,9 +86,9 @@ Excel workbook and compute the final integral used for calibration.
 
 **Input:**
 - `logs/<Compound>/plot_*.log` from script 1
-- `data/2_Analytical Chemistry Data.xlsx` (sheet
-  `Reference Library Data Analysis`; numeric Standard concentration is column S,
-  index 18)
+- `data/2_Analytical Chemistry Data.xlsx` processed by the functions in
+  `1b_process_metadata.py` (sheet `Reference Library Data Analysis`; numeric
+  Standard concentration is column S, index 18)
 - `config/config.yaml` (`excel_file`, `concentration_kind`)
 
 **Output**
@@ -135,9 +155,10 @@ grid image per NMR mode.
 - `config/config.yaml` supports `excluded_samples` (entries `Compound:sample_id`)
   to exclude documented defective calibration points. Currently
   `["Glucose:10"]` is excluded; see `GLUCOSE_10DX_INVESTIGATION.md`.
-- Verified sample-ID concentration corrections/additions live in
-  `config/verified_sample_concentrations.csv` and are applied by script 2
-  (`verified_concentrations_file` in the config). See
+- Concentration metadata validation, Leucine/Phenylalanine recovery and the
+  explicit Methionine Pure shift reassignment rule are implemented in
+  `1b_process_metadata.py` from the May workbook; every correction is logged to
+  `logs/1b_process_metadata.log`. No correction CSV is used. See
   `SAMPLE_ID_MISMATCH_RESOLUTION.md` for the evidence and remaining gaps.
 - `glucose_10dx_comparison.py` regenerates the with/without comparison under
   `results/glucose_10dx_comparison/` from the saved point tables.
@@ -156,5 +177,6 @@ grid image per NMR mode.
   May 2026 workbook (column 18) are handled.
 - `FINAL_VALIDATION_REPORT.md` is the final validation summary (overall trends,
   28-curve comparison with Manon's archived results, remaining limitations).
-- `run_pipeline.py` runs the complete calibration workflow (scripts 1–5) from
-  the raw `.dx` spectra using the same Python interpreter (`python run_pipeline.py`).
+- `run_pipeline.py` runs the complete calibration workflow (scripts 1, 1b,
+  2–5) from the raw `.dx` spectra using the same Python interpreter
+  (`python run_pipeline.py`).

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run the complete calibration pipeline in order (scripts 1-5)."""
+"""Run the complete calibration pipeline in order (scripts 1, 1b, 2-5)."""
 from pathlib import Path
 import os
 import subprocess
@@ -8,6 +8,7 @@ import sys
 BASE = Path(__file__).resolve().parent
 SCRIPTS = [
     "1_plot_spectra.py",
+    "1b_process_metadata.py",
     "2_extract_concentrations.py",
     "3_plot_compound_calibration.py",
     "4_merge_calibration_parameters.py",

@@ -21,5 +21,6 @@ concentration_kind: "sample_preparation"
 # Excluded calibration points (compound:sample_number), documented in GLUCOSE_10DX_INVESTIGATION.md.
 # Glucose Pure Shift 10.dx is the defective 103.1 mM point (see report).
 excluded_samples: ["Glucose:10"]
-# Verified sample-ID concentration corrections/additions (see SAMPLE_ID_MISMATCH_RESOLUTION.md).
-verified_concentrations_file: "config/verified_sample_concentrations.csv"
+# Concentration metadata (including Leu/Phe recoveries and the documented
+# Methionine Pure shift reassignment) is processed directly from the May
+# workbook by 1b_process_metadata.py; no correction CSV is used.
