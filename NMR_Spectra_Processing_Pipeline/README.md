@@ -11,7 +11,7 @@ files as the original Snakefile.
 |---|---|
 | `1_plot_full_mixture_spectrum.py` | Processes all mixture spectra in `data/*.dx` |
 | `2_plot_full_reference_spectrum.py` | Processes all reference spectra in `data/metadata/*-Reference/*.dx` |
-| `plot_new.py` | Unchanged copy of the V2 processing script; performs JCAMP-DX reading, TSP referencing, plotting, and normalized CSV export |
+| `plot_new.py` | Shared script called through subprocess; performs JCAMP-DX reading, TSP referencing, plotting, and normalized CSV export |
 | `environment.yml` | Conda environment definition (`numpy>=2.0,<3`, matplotlib, scipy, pandas, scikit-learn, openpyxl, nmrglue) |
 | `data/` | Input copies: 36 mixtures and 202 reference spectra |
 | `results/` | Generated plots and normalized CSV files |
