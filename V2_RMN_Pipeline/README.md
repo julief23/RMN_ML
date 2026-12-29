@@ -1,4 +1,4 @@
-#NMR pipeline
+# NMR pipeline
 
 The
 two numbered scripts are standalone Python runners that call `plot_new.py` once
