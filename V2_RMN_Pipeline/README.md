@@ -1,6 +1,6 @@
 # Scripts README — NMR V2 pipeline (standalone Python)
 
-This directory reproduces the `V2_RMN_pipeline` workflow without Snakemake. The
+The
 two numbered scripts are standalone Python runners that call `plot_new.py` once
 per JCAMP-DX spectrum with the same flags, parameters, output paths, and log
 files as the original Snakefile.
