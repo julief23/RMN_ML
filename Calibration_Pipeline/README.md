@@ -1,7 +1,6 @@
 # NMR calibration pipeline — how to run
 
-Standalone rebuild of the `projet_calibration` Snakemake workflow. The five
-scripts are run in order, one after the other. Each script reads the outputs of
+The five scripts are run in order, one after the other. Each script reads the outputs of
 the previous step and writes new files under `results/` and `logs/`.
 
 ## Setup
