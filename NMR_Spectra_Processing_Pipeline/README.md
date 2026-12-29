@@ -3,7 +3,7 @@
 The
 two numbered scripts are standalone Python runners that call `plot_new.py` once
 per JCAMP-DX spectrum with the same flags, parameters, output paths, and log
-files as the original Snakefile.
+files.
 
 ## Contents
 
@@ -59,8 +59,7 @@ data/
         └── *.dx                      # 202 reference spectra across 14 compounds
 ```
 
-Files whose names start with `._` (macOS AppleDouble sidecars) are ignored,
-matching the original Snakefile.
+Files whose names start with `._` (macOS AppleDouble sidecars) are ignored.
 
 By default, input is read from `data/` next to the scripts. Override with:
 
@@ -87,7 +86,7 @@ Processes every mixture spectrum matching `data/*.dx` (sorted, excluding
 - `results/normalized_csv/mixtures/<sample>.csv`
 - `logs/plot_full_mixtures/<sample>.log`
 
-**Command flags passed to `plot_new.py`** (identical to the Snakefile rule):
+**Command flags passed to `plot_new.py`**:
 
 ```text
 --ppm
